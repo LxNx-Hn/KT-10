@@ -11,7 +11,7 @@
 
 <br />
 
-🌐 **Live Demo** · [dongnet.kr](https://dongnet.kr)
+🎤 **발표 화면 (2026.08.25 발표 당시)** · [lxnx-hn.github.io/KT-10](https://lxnx-hn.github.io/KT-10/) (dongnet.kr 서비스는 종료)
 
 📖 [Product Decisions](./docs/PRODUCT_DECISIONS.md) ·
 🏗️ [Implementation](./docs/IMPLEMENTATION.md) ·
@@ -390,13 +390,17 @@ flowchart TB
 | 프로필 평가 | 6,822개 |
 | 프로필별 학습 OD | 304개 |
 | 프로필별 검증 OD | 76개 |
-| NDCG@3 | 0.9166–0.9596 |
-| 후보쌍 정확도 | 0.6806–0.8315 |
+| NDCG@3 | 0.9220–0.9659 |
+| 후보쌍 정확도 | 0.7068–0.8342 |
 
 모델 artifact는 manifest와 프로필별 XGBoost JSON을 담은 ZIP 형식입니다.
-현재 배포 기준선은 초기 평가 데이터로 학습한 `bootstrap_baseline`이며,
+마지막 배포 기준선은 초기 평가 데이터로 학습한 `bootstrap_baseline`이며,
 사람 평가와 관리자 수동 승격을 마친 `human_validated` 운영 모델은 아직
 없습니다. 표시 점수는 후보 간 상대 적합도이며 안전도나 통행 성공확률이 아닙니다.
+
+검증 OD마다 후보가 약 3개라 무작위 순서도 NDCG@3 0.86 이상이 나옵니다.
+무작위·최단 소요시간·최소 환승·최단 도보 정렬과의 비교는
+[Baseline Evaluation](./ai/docs/BASELINE_EVALUATION.md#단순-정렬-기준선과-비교)에 있습니다.
 
 ### 접근성 데이터 한계
 
@@ -481,7 +485,7 @@ Nginx + React PWA
 
 로컬·단일 서버에서는 Docker Compose로 전체 서비스를 실행합니다. 운영 배포는
 GitHub Actions가 이미지를 ECR에 올리고 ECS의 AI·Backend·Frontend 서비스를
-갱신하며, ALB가 `dongnet.kr`의 HTTPS 요청을 전달합니다.
+갱신하며, 운영 당시에는 ALB가 `dongnet.kr`의 HTTPS 요청을 전달했습니다.
 
 ---
 
